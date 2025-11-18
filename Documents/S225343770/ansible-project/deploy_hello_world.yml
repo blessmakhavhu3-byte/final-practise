@@ -1,0 +1,15 @@
+---
+- hosts: webservers
+  tasks:
+   - name: Add lines to dockerfile
+     lineinfile:
+       path: "/home/devasc/Documents/S225343770/ansible-project/Dockerfile"
+       line: |
+         FROM httpd:alpine
+         COPY ./hello_world_website/index.html /usr/local/apache2/htdocs/
+         EXPOSE 80
+         CMD ["httpd-foreground"]
+   - name: Build Docker Image
+     command: docker build -t website /home/devasc/Documents/S225343770/ansible-project
+   - name: Run Docker Container
+     command: docker run -t -d -p 8082:80 --name hellow website
